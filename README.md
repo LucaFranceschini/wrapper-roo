@@ -19,6 +19,7 @@ The package can be locally installed from npm:
 ### Pre- and post-hooks
 
 A _hook_ is a function to be executed before or after a given one:
+
 ```js
 const wrap = require("wrapper-roo");
 
@@ -43,6 +44,7 @@ Arguments and return value are forwarded, thus the wrapper can be used just like
 ### Function Invocation Information
 
 Hooks receive information about the function call as their first argument:
+
 ```js
 const wrap = require("wrapper-roo");
 
@@ -62,6 +64,7 @@ Calling function foo
 Args: [1,hey]
 ```
 Function invocation metadata object received by hooks contains the following properties:
+
 - `function`: original function object to be wrapped;
 - `arguments`: array of arguments that were given to the function;
 - `constructor`: value of `new.target` in the original call, namely, the function after the `new` keyword in constructor calls;
@@ -69,6 +72,7 @@ Function invocation metadata object received by hooks contains the following pro
 - `boundFunction`: a version of the wrapped function that is already bound to arguments, `this` and `new.target`.
 
 Additional fields are available to post-hooks:
+
 - `result`: return value;
 - `exception`: thrown exception;
 - `success`: whether the execution of the function completed normally or an exception was thrown.
@@ -78,6 +82,7 @@ Additional fields are available to post-hooks:
 ### Custom Hooks
 
 Greater control can be achieved with custom hooks, if needed:
+
 ```js
 const wrap = require("wrapper-roo");
 
@@ -97,6 +102,7 @@ Note that no automatic handling of binding, arguments, exceptions etc is perform
 ### (Fluent) API
 
 The following functions are exposed:
+
 ```js
 const wrap = require("wrapper-roo");
 
@@ -119,16 +125,19 @@ Caveats of this approach (corner cases) are listed [here](https://github.com/Luc
 Install Node.js and npm, clone the repo and `cd` into it.
 
 To install dependencies:
+
 ```
 $ npm i
 ```
 
 To run formatter, linter, and other fixes:
+
 ```
 $ npm run check
 ```
 
 To run test and get coverage:
+
 ```
 $ npm run test-coverage
 ```
